@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrument Mapping - Fences</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .metadata {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .meta-label {
+            font-size: 0.85em;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 5px;
+        }
+        .meta-value {
+            font-size: 1.3em;
+            color: #2d3748;
+            font-weight: 600;
+        }
+        .instrument-section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 15px;
+            border-left: 5px solid;
+        }
+        .instrument-section.guitar { border-color: #22c55e; }
+        .instrument-section.bass { border-color: #3b82f6; }
+        .instrument-section.drums { border-color: #ef4444; }
+        .instrument-section.vocals { border-color: #a855f7; }
+        .instrument-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .instrument-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+        .instrument-title {
+            font-size: 1.8em;
+            color: #2d3748;
+            font-weight: 700;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            color: #718096;
+            margin-top: 5px;
+        }
+        .mapping-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        .mapping-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .color-indicator {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 3px solid #e2e8f0;
+        }
+        .color-green { background: #22c55e; }
+        .color-red { background: #ef4444; }
+        .color-yellow { background: #eab308; }
+        .color-blue { background: #3b82f6; }
+        .color-orange { background: #f97316; }
+        .color-kick { background: #1e293b; }
+        .instrument-name {
+            font-size: 0.95em;
+            color: #2d3748;
+            font-weight: 500;
+        }
+        .cymbal-badge {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: auto;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #718096;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎸 Instrument Mapping Visualization</h1>
+        <div class="subtitle">Fences - Paramore</div>
+        
+        <div class="metadata">
+            <div class="meta-item">
+                <div class="meta-label">Tempo</div>
+                <div class="meta-value">200 BPM</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Genre</div>
+                <div class="meta-value">rock</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Instrumente</div>
+                <div class="meta-value">4</div>
+            </div>
+        </div>
+
+        <div class="instrument-section guitar">
+            <div class="instrument-header">
+                <div class="instrument-icon">🎸</div>
+                <div class="instrument-title">Guitar</div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">1519</div>
+                    <div class="stat-label">Gesamt-Noten</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">347</div>
+                    <div class="stat-label">Easy</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">505</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">685</div>
+                    <div class="stat-label">Hard</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">833</div>
+                    <div class="stat-label">Expert</div>
+                </div>
+
+            </div>
+
+            <div class="mapping-grid">
+
+            </div>
+
+        </div>
+
+        <div class="instrument-section bass">
+            <div class="instrument-header">
+                <div class="instrument-icon">🎸</div>
+                <div class="instrument-title">Bass</div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">590</div>
+                    <div class="stat-label">Gesamt-Noten</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">197</div>
+                    <div class="stat-label">Easy</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">295</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">545</div>
+                    <div class="stat-label">Hard</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">558</div>
+                    <div class="stat-label">Expert</div>
+                </div>
+
+            </div>
+
+            <div class="mapping-grid">
+
+            </div>
+
+        </div>
+
+        <div class="instrument-section drums">
+            <div class="instrument-header">
+                <div class="instrument-icon">🥁</div>
+                <div class="instrument-title">Drums</div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">1106</div>
+                    <div class="stat-label">Gesamt-Noten</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">791</div>
+                    <div class="stat-label">Easy</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">1085</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">1523</div>
+                    <div class="stat-label">Hard</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">1523</div>
+                    <div class="stat-label">Expert</div>
+                </div>
+
+            </div>
+
+            <div class="mapping-grid">
+
+            </div>
+
+        </div>
+
+        <div class="instrument-section vocals">
+            <div class="instrument-header">
+                <div class="instrument-icon">🎤</div>
+                <div class="instrument-title">Vocals</div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">489</div>
+                    <div class="stat-label">Gesamt-Noten</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Generiert von MusicXML to YARG Chart Generator<br>
+            Öffne die .chart Datei in Moonscraper oder YARG!
+        </div>
+    </div>
+</body>
+</html>
